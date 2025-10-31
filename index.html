@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Afriquia Eau</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --secondary: #2E7D32;
+            --accent: #4CAF50;
+            --light: #f5f9ff;
+            --dark: #333;
+            --gold: #ffd700;
+            --silver: #c0c0c0;
+            --bronze: #cd7f32;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            background-color: white;
+            padding: 10px 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-left: 10px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin: 0 15px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+            background-color: rgba(46, 125, 50, 0.1);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Sections générales */
+        section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            display: inline-block;
+            position: relative;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent);
+            border-radius: 2px;
+        }
+
+        /* Accueil */
+        #accueil {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #e6f7ff 0%, #ffffff 100%);
+        }
+
+        .carousel-container {
+            width: 100%;
+            height: 70vh;
+            perspective: 1200px;
+            position: relative;
+            margin-top: 20px;
+        }
+
+        .carousel {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+        }
+
+        .carousel-item {
+            position: absolute;
+            width: 300px;
+            height: 400px;
+            left: 50%;
+            top: 50%;
+            margin-left: -150px;
+            margin-top: -200px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            transition: transform 0.5s ease, opacity 0.5s ease;
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .carousel-item img {
+            width: 100%;
+            height: 70%;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .carousel-item h3 {
+            margin-top: 15px;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .carousel-item p {
+            margin-top: 10px;
+            color: var(--dark);
+            text-align: center;
+        }
+
+        /* Services */
+        #services {
+            background-color: white;
+        }
+
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--light);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        /* Activités */
+        #activites {
+            background-color: #f0f8ff;
+        }
+
+        .activities-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .activity-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .activity-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background-color: var(--accent);
+        }
+
+        .activity-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .activity-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .activity-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        /* Offres */
+        #offres {
+            background-color: white;
+        }
+
+        .offers-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .offer-card {
+            background-color: var(--light);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .offer-card.golden {
+            border: 2px solid var(--gold);
+            transform: scale(1.05);
+        }
+
+        .offer-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .offer-card.golden:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .offer-badge {
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background-color: var(--gold);
+            color: white;
+            padding: 5px 30px;
+            transform: rotate(45deg);
+            font-weight: bold;
+        }
+
+        .offer-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .offer-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .offer-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Contact */
+        #contact {
+            background-color: #f0f8ff;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--primary);
+            width: 50px;
+            height: 50px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .contact-form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary);
+            color: white;
+            padding: 50px 20px 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+
+        .social-links a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Goutte d'eau rieuse */
+        .water-drop {
+            position: fixed;
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle at 15px 15px, var(--accent), #0097a7);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            box-shadow: 0 0 15px rgba(0, 188, 212, 0.7);
+            z-index: 9999;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .water-drop::before, .water-drop::after {
+            content: '';
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+        }
+
+        .water-drop::before {
+            width: 8px;
+            height: 8px;
+            top: 12px;
+            left: 10px;
+        }
+
+        .water-drop::after {
+            width: 8px;
+            height: 8px;
+            top: 12px;
+            right: 10px;
+        }
+
+        .water-drop .mouth {
+            position: absolute;
+            width: 15px;
+            height: 8px;
+            background-color: white;
+            border-radius: 0 0 8px 8px;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .water-drop.visible {
+            opacity: 1;
+        }
+
+        /* Responsive amélioré */
+        @media (max-width: 992px) {
+            .carousel-container {
+                height: 60vh;
+            }
+            
+            .carousel-item {
+                width: 250px;
+                height: 350px;
+                margin-left: -125px;
+                margin-top: -175px;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+                transform: translateY(-150%);
+                transition: transform 0.4s ease;
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+            }
+
+            .nav-links li {
+                margin: 10px 0;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .carousel-container {
+                height: 50vh;
+            }
+
+            .carousel-item {
+                width: 220px;
+                height: 320px;
+                margin-left: -110px;
+                margin-top: -160px;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 80px 20px;
+            }
+            
+            .offer-card.golden {
+                transform: scale(1);
+            }
+            
+            .offer-card.golden:hover {
+                transform: translateY(-10px);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .carousel-container {
+                height: 40vh;
+            }
+
+            .carousel-item {
+                width: 200px;
+                height: 280px;
+                margin-left: -100px;
+                margin-top: -140px;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            #accueil h1 {
+                font-size: 2.5rem;
+            }
+            
+            #accueil p {
+                font-size: 1.2rem;
+            }
+            
+            .services-container,
+            .activities-container,
+            .offers-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .carousel-container {
+                height: 35vh;
+            }
+            
+            .carousel-item {
+                width: 180px;
+                height: 250px;
+                margin-left: -90px;
+                margin-top: -125px;
+            }
+            
+            .logo h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Goutte d'eau rieuse -->
+    <div class="water-drop">
+        <div class="mouth"></div>
+    </div>
+
+    <!-- Navigation -->
+    <header id="header">
+        <nav>
+            <div class="logo">
+                <i class="fas fa-tint" style="font-size: 2rem; color: var(--primary);"></i>
+                <h1>Afriquia <span>EAU</span></h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#activites">Activités</a></li>
+                <li><a href="#offres">Offres</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Section Accueil -->
+    <section id="accueil">
+        <h1 style="font-size: 3rem; color: var(--primary); margin-bottom: 20px;">Afriquia EAU</h1>
+        <p style="font-size: 1.5rem; color: var(--dark); margin-bottom: 40px;">La pureté à portée de main</p>
+        
+        <div class="carousel-container">
+            <div class="carousel" id="carousel">
+                <!-- Les éléments du carrousel seront ajoutés dynamiquement -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Services -->
+    <section id="services">
+        <div class="section-title">
+            <h2>Nos Services</h2>
+        </div>
+        <div class="services-container">
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-industry"></i>
+                </div>
+                <h3>Production</h3>
+                <p>Nous produisons de l'eau pure selon les normes les plus strictes, garantissant qualité et sécurité à chaque étape de notre processus de production. Nous sommes la meilleure marque d'eau au Mali.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-truck"></i>
+                </div>
+                <h3>Livraison</h3>
+                <p>Notre réseau de distribution rapide et fiable vous apporte l'eau directement chez vous, que vous soyez à domicile ou en entreprise. Commandez dès maintenant!</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <h3>Service Client</h3>
+                <p>Notre équipe dévouée est à votre écoute pour répondre à toutes vos questions et assurer votre satisfaction totale. Rejoignez notre communauté de clients satisfaits.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Activités -->
+    <section id="activites">
+        <div class="section-title">
+            <h2>Nos Activités</h2>
+        </div>
+        <div class="activities-container">
+            <div class="activity-card">
+                <div class="activity-icon">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <h3>Production et Conditionnement</h3>
+                <p>Captage et traitement de l'eau selon les normes de qualité les plus strictes, avec contrôle qualité permanent.</p>
+            </div>
+            <div class="activity-card">
+                <div class="activity-icon">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <h3>Distribution et Livraison</h3>
+                <p>Réseau de distribution rapide et fiable à travers plusieurs quartiers et villes du Mali.</p>
+            </div>
+            <div class="activity-card">
+                <div class="activity-icon">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <h3>Vente en Gros et Détail</h3>
+                <p>Service adapté aux commerces, hôtels, restaurants, écoles, hôpitaux et particuliers.</p>
+            </div>
+            <div class="activity-card">
+                <div class="activity-icon">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <h3>Engagement Environnemental</h3>
+                <p>Utilisation d'emballages recyclables et gestion responsable des ressources naturelles.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Offres -->
+    <section id="offres">
+        <div class="section-title">
+            <h2>Nos Offres</h2>
+        </div>
+        <div class="offers-container">
+            <div class="offer-card">
+                <h3 class="offer-title">Hebdomadaire</h3>
+                <ul class="offer-features">
+                    <li>Livraison 2 fois par semaine</li>
+                  
+                    <li>Service prioritaire</li>
+                    <li>Support 24/7</li>
+                </ul>
+                <a href="#contact" class="btn">Choisir cette offre</a>
+            </div>
+            <div class="offer-card golden">
+                <div class="offer-badge">POPULAIRE</div>
+                <h3 class="offer-title">Mensuel</h3>
+                <ul class="offer-features">
+                    <li>Livraison 3 fois par semaine</li>
+               
+                    <li>Service prioritaire</li>
+                    <li>Support 24/7</li>
+                    <li>1 bonbonne offerte</li>
+                </ul>
+                <a href="#contact" class="btn">Choisir cette offre</a>
+            </div>
+            <div class="offer-card">
+                <h3 class="offer-title">Annuel</h3>
+                <ul class="offer-features">
+                    <li>Livraison quotidienne</li>
+               
+                    <li>Service prioritaire</li>
+                    <li>Support 24/7</li>
+                    <li>2 bonbonnes offertes</li>
+                    <li>Installation gratuite</li>
+                </ul>
+                <a href="#contact" class="btn">Choisir cette offre</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Contact -->
+    <section id="contact">
+        <div class="section-title">
+            <h2>Contactez-nous</h2>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div>
+                        <h3>Téléphone</h3>
+                        <p>+223 77774691</p>
+                        <p>+223 79051144</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div>
+                        <h3>Adresse</h3>
+                        <p>Kalaban coura ACI</p>
+                        <p>Route de l'aéroport, Mali</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div>
+                        <h3>Horaires</h3>
+                        <p>Lundi - Vendredi: 8h - 18h</p>
+                        <p>Samedi: 8h - 13h</p>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form">
+                <form id="form">
+                    <div class="form-group">
+                        <label for="name">Nom complet</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Téléphone</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Envoyer le message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Afriquia EAU</h3>
+                <p>La pureté à portée de main. Nous nous engageons à fournir une eau de qualité supérieure à tous nos clients au Mali.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Liens rapides</h3>
+                <ul class="footer-links">
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#activites">Activités</a></li>
+                    <li><a href="#offres">Offres</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Nos Services</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Production d'eau</a></li>
+                    <li><a href="#">Livraison à domicile</a></li>
+                    <li><a href="#">Service client</a></li>
+                    <li><a href="#">Vente en gros</a></li>
+                    <li><a href="#">Abonnements</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 Afriquia EAU. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation dynamique
+        const header = document.getElementById('header');
+        const navLinks = document.querySelectorAll('.nav-links a');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const navLinksContainer = document.querySelector('.nav-links');
+
+        // Changement de style de la navigation au scroll
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Menu mobile
+        mobileMenu.addEventListener('click', () => {
+            navLinksContainer.classList.toggle('active');
+        });
+
+        // Fermer le menu mobile après clic sur un lien
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinksContainer.classList.remove('active');
+            });
+        });
+
+        // Carrousel 3D
+        const carousel = document.getElementById('carousel');
+        
+        // Remplacez ces URLs par les chemins vers vos images
+        const imageUrls = [
+            "ChatGPT Image 31 oct. 2025, 13_33_38.png",
+            "ChatGPT Image 31 oct. 2025, 13_33_54.png", 
+            "ChatGPT Image 31 oct. 2025, 13_34_09.png"
+        ];
+        
+        const carouselItems = [
+            {
+                title: "Pureté Naturelle",
+                text: "Une eau pure et rafraîchissante, directement de la nature à votre table."
+            },
+            {
+                title: "Qualité Garantie",
+                text: "Nous garantissons la qualité et la sécurité de chaque goutte d'eau que nous produisons."
+            },
+            {
+                title: "Service Fiable",
+                text: "Un réseau de distribution rapide et fiable pour vous servir partout au Mali."
+            }
+        ];
+
+        // Création des éléments du carrousel
+        carouselItems.forEach((item, index) => {
+            const carouselItem = document.createElement('div');
+            carouselItem.className = 'carousel-item';
+            carouselItem.style.transform = `rotateY(${index * (360 / carouselItems.length)}deg) translateZ(350px)`;
+            
+            // Utilisation de vos images
+            carouselItem.innerHTML = `
+                <img src="${imageUrls[index]}" alt="${item.title}">
+                <h3>${item.title}</h3>
+                <p>${item.text}</p>
+            `;
+            
+            carousel.appendChild(carouselItem);
+        });
+
+        // Rotation automatique du carrousel
+        let angle = 0;
+        const autoRotate = () => {
+            angle += 0.2;
+            carousel.style.transform = `rotateY(${angle}deg)`;
+            requestAnimationFrame(autoRotate);
+        };
+
+        // Rotation du carrousel au mouvement de la souris (sur desktop)
+        let isDesktop = window.innerWidth > 768;
+        let mouseX = 0;
+        let mouseY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            if (isDesktop) {
+                mouseX = e.clientX - window.innerWidth / 2;
+                mouseY = e.clientY - window.innerHeight / 2;
+                
+                const rotateY = mouseX / 50;
+                const rotateX = -(mouseY / 50);
+                
+                carousel.style.transform = `rotateY(${rotateY}deg) rotateX(${rotateX}deg)`;
+            }
+        });
+
+        // Rotation automatique sur mobile
+        if (window.innerWidth <= 768) {
+            autoRotate();
+        }
+
+        // Adaptation au redimensionnement
+        window.addEventListener('resize', () => {
+            isDesktop = window.innerWidth > 768;
+            if (!isDesktop && !autoRotate.active) {
+                autoRotate();
+                autoRotate.active = true;
+            }
+        });
+
+        // Goutte d'eau rieuse qui suit le scroll
+        const waterDrop = document.querySelector('.water-drop');
+        let lastScrollY = window.scrollY;
+        let dropVisible = false;
+
+        window.addEventListener('scroll', () => {
+            const currentScrollY = window.scrollY;
+            
+            // Afficher la goutte seulement si l'utilisateur scroll vers le bas
+            if (currentScrollY > lastScrollY && currentScrollY > 100) {
+                if (!dropVisible) {
+                    waterDrop.classList.add('visible');
+                    dropVisible = true;
+                    
+                    // Positionner la goutte à droite de l'écran
+                    waterDrop.style.right = '20px';
+                    waterDrop.style.top = '50%';
+                }
+            } else {
+                waterDrop.classList.remove('visible');
+                dropVisible = false;
+            }
+            
+            lastScrollY = currentScrollY;
+        });
+
+        // Animation de la goutte d'eau
+        let dropPosition = 50;
+        let dropDirection = 1;
+
+        const animateDrop = () => {
+            dropPosition += 0.5 * dropDirection;
+            
+            if (dropPosition > 55) dropDirection = -1;
+            if (dropPosition < 45) dropDirection = 1;
+            
+            waterDrop.style.top = `${dropPosition}%`;
+            
+            requestAnimationFrame(animateDrop);
+        };
+
+        animateDrop();
+
+        // Gestion du formulaire de contact
+        const form = document.getElementById('form');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Merci pour votre message! Nous vous contacterons bientôt.');
+            form.reset();
+        });
+
+        // Animation des éléments au défilement
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observer les cartes de services, activités et offres
+        document.querySelectorAll('.service-card, .activity-card, .offer-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
