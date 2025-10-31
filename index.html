@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Afriquia Eau</title>
+    <title>Afriquia Eau - La pureté à portée de main</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -164,9 +164,26 @@
             background: linear-gradient(135deg, #e6f7ff 0%, #ffffff 100%);
         }
 
+        .accueil-content {
+            z-index: 2;
+            padding: 0 20px;
+        }
+
+        .accueil-title {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .accueil-subtitle {
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 40px;
+        }
+
         .carousel-container {
             width: 100%;
-            height: 70vh;
+            height: 50vh;
             perspective: 1200px;
             position: relative;
             margin-top: 20px;
@@ -182,12 +199,12 @@
 
         .carousel-item {
             position: absolute;
-            width: 300px;
-            height: 400px;
+            width: 280px;
+            height: 380px;
             left: 50%;
             top: 50%;
-            margin-left: -150px;
-            margin-top: -200px;
+            margin-left: -140px;
+            margin-top: -190px;
             border-radius: 15px;
             overflow: hidden;
             box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
@@ -202,7 +219,7 @@
 
         .carousel-item img {
             width: 100%;
-            height: 70%;
+            height: 65%;
             object-fit: cover;
             border-radius: 10px;
         }
@@ -210,13 +227,14 @@
         .carousel-item h3 {
             margin-top: 15px;
             color: var(--primary);
-            font-size: 1.5rem;
+            font-size: 1.4rem;
         }
 
         .carousel-item p {
             margin-top: 10px;
             color: var(--dark);
             text-align: center;
+            font-size: 0.9rem;
         }
 
         /* Services */
@@ -599,17 +617,38 @@
             opacity: 1;
         }
 
-        /* Responsive amélioré */
-        @media (max-width: 992px) {
+        /* Responsive amélioré pour l'accueil */
+        @media (max-width: 1200px) {
             .carousel-container {
-                height: 60vh;
+                height: 45vh;
             }
             
             .carousel-item {
                 width: 250px;
-                height: 350px;
+                height: 340px;
                 margin-left: -125px;
-                margin-top: -175px;
+                margin-top: -170px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .carousel-container {
+                height: 40vh;
+            }
+            
+            .carousel-item {
+                width: 220px;
+                height: 300px;
+                margin-left: -110px;
+                margin-top: -150px;
+            }
+            
+            .accueil-title {
+                font-size: 2.5rem;
+            }
+            
+            .accueil-subtitle {
+                font-size: 1.3rem;
             }
             
             .section-title h2 {
@@ -645,14 +684,31 @@
             }
 
             .carousel-container {
-                height: 50vh;
+                height: 35vh;
             }
 
             .carousel-item {
-                width: 220px;
-                height: 320px;
-                margin-left: -110px;
-                margin-top: -160px;
+                width: 200px;
+                height: 270px;
+                margin-left: -100px;
+                margin-top: -135px;
+            }
+            
+            .carousel-item h3 {
+                font-size: 1.2rem;
+            }
+            
+            .carousel-item p {
+                font-size: 0.8rem;
+            }
+
+            .accueil-title {
+                font-size: 2.2rem;
+            }
+            
+            .accueil-subtitle {
+                font-size: 1.1rem;
+                margin-bottom: 30px;
             }
 
             .section-title h2 {
@@ -673,27 +729,35 @@
         }
 
         @media (max-width: 576px) {
+            #accueil {
+                height: 90vh;
+                justify-content: flex-start;
+                padding-top: 100px;
+            }
+            
             .carousel-container {
-                height: 40vh;
+                height: 30vh;
+                margin-top: 10px;
             }
 
             .carousel-item {
-                width: 200px;
-                height: 280px;
-                margin-left: -100px;
-                margin-top: -140px;
+                width: 180px;
+                height: 240px;
+                margin-left: -90px;
+                margin-top: -120px;
+            }
+            
+            .accueil-title {
+                font-size: 1.8rem;
+            }
+            
+            .accueil-subtitle {
+                font-size: 1rem;
+                margin-bottom: 20px;
             }
             
             .section-title h2 {
                 font-size: 1.8rem;
-            }
-            
-            #accueil h1 {
-                font-size: 2.5rem;
-            }
-            
-            #accueil p {
-                font-size: 1.2rem;
             }
             
             .services-container,
@@ -705,18 +769,39 @@
 
         @media (max-width: 400px) {
             .carousel-container {
-                height: 35vh;
+                height: 25vh;
             }
             
             .carousel-item {
-                width: 180px;
-                height: 250px;
-                margin-left: -90px;
-                margin-top: -125px;
+                width: 160px;
+                height: 220px;
+                margin-left: -80px;
+                margin-top: -110px;
             }
             
             .logo h1 {
                 font-size: 1.5rem;
+            }
+            
+            .accueil-title {
+                font-size: 1.6rem;
+            }
+            
+            .accueil-subtitle {
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Pour les très petits écrans */
+        @media (max-height: 600px) {
+            #accueil {
+                height: auto;
+                min-height: 100vh;
+                padding: 120px 20px 50px;
+            }
+            
+            .carousel-container {
+                height: 40vh;
             }
         }
     </style>
@@ -749,8 +834,10 @@
 
     <!-- Section Accueil -->
     <section id="accueil">
-        <h1 style="font-size: 3rem; color: var(--primary); margin-bottom: 20px;">Afriquia EAU</h1>
-        <p style="font-size: 1.5rem; color: var(--dark); margin-bottom: 40px;">La pureté à portée de main</p>
+        <div class="accueil-content">
+            <h1 class="accueil-title">Afriquia EAU</h1>
+            <p class="accueil-subtitle">La pureté à portée de main</p>
+        </div>
         
         <div class="carousel-container">
             <div class="carousel" id="carousel">
@@ -836,7 +923,6 @@
                 <h3 class="offer-title">Hebdomadaire</h3>
                 <ul class="offer-features">
                     <li>Livraison 2 fois par semaine</li>
-                  
                     <li>Service prioritaire</li>
                     <li>Support 24/7</li>
                 </ul>
@@ -847,7 +933,6 @@
                 <h3 class="offer-title">Mensuel</h3>
                 <ul class="offer-features">
                     <li>Livraison 3 fois par semaine</li>
-               
                     <li>Service prioritaire</li>
                     <li>Support 24/7</li>
                     <li>1 bonbonne offerte</li>
@@ -858,7 +943,6 @@
                 <h3 class="offer-title">Annuel</h3>
                 <ul class="offer-features">
                     <li>Livraison quotidienne</li>
-               
                     <li>Service prioritaire</li>
                     <li>Support 24/7</li>
                     <li>2 bonbonnes offertes</li>
